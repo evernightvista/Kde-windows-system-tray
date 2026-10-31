@@ -402,6 +402,7 @@ QAbstractItemModel *SystemTray::sortedSystemTrayModel()
     if (!m_sortedSystemTrayModel) {
         m_sortedSystemTrayModel = new SortedSystemTrayModel(SortedSystemTrayModel::SortingType::SystemTray, this);
         m_sortedSystemTrayModel->setSourceModel(systemTrayModel());
+        m_sortedSystemTrayModel->setSettings(m_settings);
     }
     return m_sortedSystemTrayModel;
 }
@@ -583,6 +584,18 @@ void SystemTray::scroll(const QString &service, int delta, const QString &direct
     }
 
     source->scroll(delta, direction);
+}
+
+void SystemTray::setTrayItemOrder(const QStringList &order)
+{
+    initSettingsAndRegistry();
+    m_settings->setItemOrder(order);
+}
+
+void SystemTray::setTrayItemLists(const QStringList &shown, const QStringList &hidden, const QStringList &dismissed)
+{
+    initSettingsAndRegistry();
+    m_settings->setItemLists(shown, hidden, dismissed);
 }
 
 K_PLUGIN_CLASS_WITH_JSON(SystemTray, "metadata.json")

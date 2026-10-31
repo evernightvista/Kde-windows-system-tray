@@ -59,6 +59,12 @@ PlasmaCore.ToolTipArea {
     TapHandler {
         onPressedChanged: {
             if (pressed) {
+                // The tooltip is shown over this item, but the press is
+                // delivered to this TapHandler (a pointer handler, not a
+                // child item), so ToolTipArea.childMouseEventFilter never
+                // sees it and the "hide on click" default doesn't apply.
+                // Dismiss the hover tooltip immediately on click.
+                tooltip.hideImmediately();
                 // Read at press time, not tap time: hideOnWindowDeactivate
                 // can auto-close the popup as soon as this press steals
                 // focus from it, before onTapped fires (see
@@ -67,6 +73,7 @@ PlasmaCore.ToolTipArea {
             }
         }
         onTapped: (eventPoint, button) => {
+            tooltip.hideImmediately();
             if (tooltip.wasHiddenItemsShowing) {
                 systemTrayState.expanded = false;
             } else {

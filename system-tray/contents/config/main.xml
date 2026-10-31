@@ -33,6 +33,38 @@
         <label>If true, all systray entries will be always in the main area, outside the popup.</label>
         <default>false</default>
     </entry>
+    <entry name="shortcutDefaultApplied" type="bool" hidden="true">
+      <label>Whether the Windows-style Win+A activation shortcut has been applied as the one-time default.</label>
+      <default>false</default>
+    </entry>
+    <entry name="popupAnimation" type="bool">
+      <label>Whether the popup animates its size and content when it switches between the Action Panel and the hidden-icons grid.</label>
+      <default>true</default>
+    </entry>
+    <entry name="autoSort" type="bool">
+      <label>If true, tray icons are ordered automatically (by category, then name). If false (default), they follow itemOrder, which the user sets by dragging icons.</label>
+      <default>false</default>
+    </entry>
+    <entry name="itemOrder" type="StringList">
+      <label>User-defined order of tray icons (item ids), used when autoSort is false. Icons not listed come last.</label>
+      <default></default>
+    </entry>
+    <entry name="dismissedItems" type="StringList" hidden="true">
+      <label>Dynamic tray items the user moved to the popup while they were active. They return to the panel the next time their own status changes.</label>
+      <default></default>
+    </entry>
+    <entry name="iconSize" type="int">
+      <label>Size in pixels of the icons in the hidden-items popup</label>
+      <default>22</default>
+      <min>12</min>
+      <max>48</max>
+    </entry>
+    <entry name="popupColumns" type="int">
+      <label>Maximum number of icons per row in the hidden-items popup</label>
+      <default>5</default>
+      <min>3</min>
+      <max>10</max>
+    </entry>
     <entry name="knownItems" type="StringList" hidden="true">
       <default></default>
     </entry>

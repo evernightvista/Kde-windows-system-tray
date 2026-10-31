@@ -75,6 +75,7 @@ import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 import org.kde.bluezqt as BluezQt
+import org.kde.plasma.networkmanagement as PlasmaNM
 import org.kde.plasma.plasmoid
 
 import "." as Components
@@ -95,6 +96,14 @@ Item {
     // absent), the Bluetooth tile is hidden entirely rather than appearing
     // as a non-functional "Unavailable" button taking up grid space.
     property var btManager: BluezQt.Manager
+
+    // NetworkManager devices — used to hide the Airplane and Hotspot tiles
+    // when the machine has no wireless adapter at all, so they never appear
+    // as dead buttons taking up grid space.
+    PlasmaNM.AvailableDevices {
+        id: availableDevices
+    }
+    readonly property bool wirelessAvailable: availableDevices.wirelessDeviceAvailable
 
     Layout.fillWidth: true
     implicitWidth: 0
@@ -149,7 +158,7 @@ Item {
             // button taking up grid space.
             return pager.btManager.adapters.length > 0
         case "airplane":
-            return Plasmoid.configuration.showAirplane
+            return pager.wirelessAvailable && Plasmoid.configuration.showAirplane
         case "batterySaver":
             return Plasmoid.configuration.showBatterySaver
         case "nightLight":
@@ -159,7 +168,7 @@ Item {
         case "micMute":
             return Plasmoid.configuration.showMicMute
         case "hotspot":
-            return Plasmoid.configuration.showHotspot
+            return pager.wirelessAvailable && Plasmoid.configuration.showHotspot
         default:
             return false
         }
@@ -473,7 +482,7 @@ Item {
     Component {
         id: airplaneComp
         Components.AirplaneToggle {
-            visible: Plasmoid.configuration.showAirplane
+            visible: pager.wirelessAvailable && Plasmoid.configuration.showAirplane
         }
     }
     Component {
@@ -504,7 +513,7 @@ Item {
     Component {
         id: hotspotComp
         Components.HotspotToggle {
-            visible: Plasmoid.configuration.showHotspot
+            visible: pager.wirelessAvailable && Plasmoid.configuration.showHotspot
         }
     }
 

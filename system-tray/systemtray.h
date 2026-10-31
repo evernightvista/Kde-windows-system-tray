@@ -8,6 +8,7 @@
 
 #include <QAbstractItemModel>
 #include <QPointer>
+#include <QStringList>
 
 #include <KConfigWatcher>
 
@@ -54,6 +55,12 @@ public:
     Q_INVOKABLE void secondaryActivate(const QString &service, QPoint pos);
     Q_INVOKABLE void openContextMenu(const QString &service, QPoint pos, QQuickItem *statusNotifierIcon);
     Q_INVOKABLE void scroll(const QString &service, int delta, const QString &direction);
+
+    // Drag-and-drop commits. These apply the change immediately; the QML
+    // configuration object keeps it in memory until Plasma's 1s save timer
+    // runs, which made reorders show up seconds after the drop.
+    Q_INVOKABLE void setTrayItemOrder(const QStringList &order);
+    Q_INVOKABLE void setTrayItemLists(const QStringList &shown, const QStringList &hidden, const QStringList &dismissed);
 
 private Q_SLOTS:
     void onEnabledAppletsChanged();

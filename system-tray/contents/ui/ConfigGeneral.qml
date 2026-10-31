@@ -45,6 +45,10 @@ KCMUtils.ScrollViewKCM {
     property bool cfg_scaleIconsToFit
     property int cfg_iconSpacing
     property bool cfg_reverseIconOrder
+    property bool cfg_popupAnimation
+    property bool cfg_autoSort
+    property int cfg_iconSize
+    property int cfg_popupColumns
     property bool cfg_showAllItems
     property list<string> cfg_shownItems: []
     property list<string> cfg_hiddenItems: []
@@ -313,6 +317,53 @@ KCMUtils.ScrollViewKCM {
 
                 currentIndex: iconsPage.cfg_reverseIconOrder ? 1 : 0
                 onActivated: iconsPage.cfg_reverseIconOrder = currentValue;
+            }
+
+            QQC2.ComboBox {
+                id: orderChooser
+
+                Kirigami.FormData.label: i18nc("@label:listbox How system tray icons are ordered in the Panel", "Order:")
+                Layout.preferredWidth: formLayout.maxComboboxWidth
+
+                textRole: "text"
+                valueRole: "value"
+                model: [
+                    { "text": i18nc("@item:inlistbox Tray icon order", "Manual (drag to arrange)"), "value": false },
+                    { "text": i18nc("@item:inlistbox Tray icon order", "Automatic (by category)"), "value": true }
+                ]
+
+                currentIndex: iconsPage.cfg_autoSort ? 1 : 0
+                onActivated: iconsPage.cfg_autoSort = currentValue;
+            }
+
+            QQC2.SpinBox {
+                id: iconSizeChooser
+
+                Kirigami.FormData.label: i18nc("@label:spinbox Icon size in the hidden-icons popup", "Popup icon size:")
+                from: 12
+                to: 48
+                stepSize: 2
+                value: iconsPage.cfg_iconSize
+                onValueModified: iconsPage.cfg_iconSize = value
+            }
+
+            QQC2.SpinBox {
+                id: popupColumnsChooser
+
+                Kirigami.FormData.label: i18nc("@label:spinbox Maximum icons per row in the hidden-icons popup", "Popup icons per row:")
+                from: 3
+                to: 10
+                value: iconsPage.cfg_popupColumns
+                onValueModified: iconsPage.cfg_popupColumns = value
+            }
+
+            QQC2.CheckBox {
+                id: popupAnimationCheckBox
+
+                Kirigami.FormData.label: i18nc("@option:check Popup animation", "Popup animation:")
+                text: i18nc("@option:check", "Animate the popup when it switches between the Action Panel and the hidden icons")
+                checked: iconsPage.cfg_popupAnimation
+                onToggled: iconsPage.cfg_popupAnimation = checked
             }
 
             QQC2.Label {

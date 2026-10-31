@@ -21,17 +21,22 @@ import "components" as Components
 Item {
     id: popup
 
-    // Width and height minimums match the upstream Plasma 6 system tray
-    // (applets/systemtray/qml/ExpandedRepresentation.qml:21-22):
-    //   Layout.minimumWidth: Kirigami.Units.gridUnit * 24
-    //   Layout.minimumHeight: Kirigami.Units.gridUnit * 24
-    // No maximums are set, so the popup grows naturally with content.
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 24
-    Layout.minimumHeight: Kirigami.Units.gridUnit * 24
+    // When only the hidden-icons grid is showing, the popup hugs the grid
+    // (so it scales with the number of icons). Every other mode uses the
+    // upstream Plasma 6 system tray's size (gridUnit * 24).
+    // clearingForBack is excluded: while a flyout page pops out, the popup has
+    // to keep its full size so the slide-out is not clipped (the grid then
+    // shrinks the window once the animation has finished).
+    readonly property bool hiddenGridOnly: systemTrayState.hiddenItemsRequested
+        && !systemTrayState.activeApplet
+        && !container.clearingForBack
+        && hiddenItemsView.layout.itemCount > 0
+    readonly property int hiddenGridWidth: hiddenItemsView.fitWidth
+    // + top and bottom margin around the grid (see hiddenItemsView below)
+    readonly property int hiddenGridHeight: hiddenItemsView.fitHeight + Kirigami.Units.smallSpacing * 2
 
-    // The Action Panel case is content-driven in height: actionPanel is a
-    // plain ColumnLayout whose implicitHeight is the real sum of its tiles
-    // and sliders. We don't cap it, so the popup grows as tall as needed.
+    readonly property int fullPopupSize: Kirigami.Units.gridUnit * 24
+
     // Whether the popup keeps the full-height (gridUnit * 24) layout: true
     // while a flyout page is open, while the back-out (PopTransition) is
     // still sliding that page away, or while the Hidden Items grid is
@@ -39,22 +44,86 @@ Item {
     // otherwise the slide-out gets clipped and looks stiff — the upstream
     // Plasma 6 system tray keeps a constant popup size for the same reason.
     readonly property bool keepFullHeight: systemTrayState.activeApplet || container.clearingForBack || systemTrayState.hiddenItemsRequested
-    Layout.preferredHeight: keepFullHeight
-        ? Kirigami.Units.gridUnit * 24
-        : actionPanel.implicitHeight
-    Layout.maximumHeight: -1 // no cap
-    // Animate the height change between the compact Action Panel and a
-    // full-height flyout page, so the popup resizes fluidly instead of
-    // snapping (only while the popup is open).
+
+    // The Action Panel is content-driven in height: its implicitHeight is the
+    // real sum of its tiles and sliders, but it never gets smaller than the
+    // standard popup.
+    readonly property int actionPanelHeight: Math.max(fullPopupSize, actionPanel.implicitHeight)
+
+    // The exact size of the popup for the current view. AppletPopup derives
+    // the window size from the Layout hints of this item, and it also caches
+    // a size in the applet's config; describing both the minimum and the
+    // maximum is what guarantees that a cached size from a previous session
+    // can never leave an oversized window or a grid with empty space around
+    // it. All six hints are animated (see below), so switching between the
+    // Hidden Items grid and the Action Panel / a flyout page resizes the
+    // window smoothly instead of snapping.
+    readonly property int popupWidth: hiddenGridOnly ? hiddenGridWidth : fullPopupSize
+    readonly property int popupHeight: hiddenGridOnly
+        ? hiddenGridHeight
+        : keepFullHeight
+            ? fullPopupSize
+            : actionPanelHeight
+
+    Layout.minimumWidth: popupWidth
+    Layout.maximumWidth: popupWidth
+    Layout.preferredWidth: popupWidth
+    Layout.minimumHeight: popupHeight
+    Layout.maximumHeight: popupHeight
+    Layout.preferredHeight: popupHeight
+
+    Behavior on Layout.minimumWidth {
+        enabled: systemTrayState.expanded && Plasmoid.configuration.popupAnimation
+        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+    }
+    Behavior on Layout.maximumWidth {
+        enabled: systemTrayState.expanded && Plasmoid.configuration.popupAnimation
+        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+    }
+    Behavior on Layout.preferredWidth {
+        enabled: systemTrayState.expanded && Plasmoid.configuration.popupAnimation
+        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+    }
+    Behavior on Layout.minimumHeight {
+        enabled: systemTrayState.expanded && Plasmoid.configuration.popupAnimation
+        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+    }
+    Behavior on Layout.maximumHeight {
+        enabled: systemTrayState.expanded && Plasmoid.configuration.popupAnimation
+        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+    }
     Behavior on Layout.preferredHeight {
-        enabled: systemTrayState.expanded
-        NumberAnimation {
-            duration: 200
-            easing.type: Easing.OutCubic
-        }
+        enabled: systemTrayState.expanded && Plasmoid.configuration.popupAnimation
+        NumberAnimation { duration: 200; easing.type: Easing.OutCubic }
+    }
+
+    // Whether the pointer is somewhere over the popup's content. main.qml's
+    // focus-loss safety net uses it so it never closes the popup while the
+    // user is interacting with it.
+    readonly property alias popupHovered: popupHover.hovered
+    HoverHandler {
+        id: popupHover
     }
 
     property alias hiddenLayout: hiddenItemsView.layout
+    // The grid itself, for drag & drop hit-testing (see main.qml).
+    readonly property alias hiddenGrid: hiddenItemsView
+
+    // The dragged icon, following the pointer while it is over this popup.
+    // The ghost in main.qml belongs to the panel window and cannot be drawn
+    // over the popup, which is a separate window: without this copy, dragging
+    // an icon inside the popup had no visible feedback at all.
+    Image {
+        z: 1000
+        enabled: false
+        visible: root.dragActive && source != ""
+        source: root.dragGhostUrl
+        width: root.dragGhostSize.width
+        height: root.dragGhostSize.height
+        opacity: 0.85
+        x: visible ? parent.mapFromGlobal(root.dragGlobalX, root.dragGlobalY).x - width / 2 : 0
+        y: visible ? parent.mapFromGlobal(root.dragGlobalX, root.dragGlobalY).y - height / 2 : 0
+    }
     property alias plasmoidContainer: container
 
     readonly property bool themedActive: container.themedActive
@@ -255,14 +324,40 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.topMargin: Kirigami.Units.smallSpacing
+                Layout.bottomMargin: Kirigami.Units.smallSpacing
                 // ExpanderArrow's one job: this is the only content it
                 // opens, never alongside the Action Panel below.
                 visible: systemTrayState.hiddenItemsRequested && root.hiddenLayout.itemCount > 0
                 KeyNavigation.up: pinButton
+                // Fade/slide the grid in when the popup switches to it while
+                // already open (the window resizes around it, see above).
+                transform: Translate { id: hiddenItemsSlide; y: 0 }
+                ParallelAnimation {
+                    id: hiddenItemsEnter
+                    NumberAnimation {
+                        target: hiddenItemsView
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: Kirigami.Units.shortDuration
+                        easing.type: Easing.OutCubic
+                    }
+                    NumberAnimation {
+                        target: hiddenItemsSlide
+                        property: "y"
+                        from: Kirigami.Units.smallSpacing * 2
+                        to: 0
+                        duration: Kirigami.Units.shortDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
                 onVisibleChanged: {
                     if (visible) {
                         layout.forceActiveFocus()
                         systemTrayState.oldVisualIndex = systemTrayState.newVisualIndex = -1
+                        if (systemTrayState.expanded && Plasmoid.configuration.popupAnimation) {
+                            hiddenItemsEnter.restart()
+                        }
                     }
                 }
             }
@@ -273,6 +368,32 @@ Item {
                 // The system cluster's one job: this is the only content it
                 // opens, never alongside the Hidden Items grid above.
                 visible: !systemTrayState.hiddenItemsRequested
+                // Same fade/slide when returning from the hidden-icons grid.
+                transform: Translate { id: actionPanelSlide; y: 0 }
+                ParallelAnimation {
+                    id: actionPanelEnter
+                    NumberAnimation {
+                        target: actionPanel
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: Kirigami.Units.shortDuration
+                        easing.type: Easing.OutCubic
+                    }
+                    NumberAnimation {
+                        target: actionPanelSlide
+                        property: "y"
+                        from: Kirigami.Units.smallSpacing * 2
+                        to: 0
+                        duration: Kirigami.Units.shortDuration
+                        easing.type: Easing.OutCubic
+                    }
+                }
+                onVisibleChanged: {
+                    if (visible && systemTrayState.expanded && Plasmoid.configuration.popupAnimation) {
+                        actionPanelEnter.restart()
+                    }
+                }
                 onRequestPage: name => popup.activateFlyout(name)
             }
         }

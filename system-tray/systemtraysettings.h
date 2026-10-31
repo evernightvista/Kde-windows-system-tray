@@ -9,6 +9,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QStringList>
+#include <QTimer>
 
 class KConfigLoader;
 
@@ -34,6 +35,24 @@ public:
     const QStringList shownItems() const;
     const QStringList hiddenItems() const;
 
+    // User-defined icon order. When isAutoSort() is false the tray follows
+    // itemOrder() (ids not listed go after the listed ones, in automatic order).
+    bool isAutoSort() const;
+    const QStringList itemOrder() const;
+
+    // Items the user moved to the popup while they were active ("dynamic"
+    // items that should come back the next time they have something to show).
+    // Cleared automatically when the item's own status changes.
+    const QStringList dismissedItems() const;
+    void setItemDismissed(const QString &itemId, bool dismissed);
+
+    // Drag and drop results, written straight through the settings object.
+    // Writing Plasmoid.configuration instead only reaches the C++ side once
+    // Plasma flushes it (that happens on a 1s timer), which is exactly the
+    // delay a drop used to have.
+    void setItemOrder(const QStringList &order);
+    void setItemLists(const QStringList &shown, const QStringList &hidden, const QStringList &dismissed);
+
     void cleanupPlugin(const QString &pluginId);
 
 Q_SIGNALS:
@@ -44,6 +63,11 @@ private:
     void loadConfig();
     void writeConfigValue(const QString &key, const QVariant &value);
     void notifyAboutChangedEnabledPlugins(const QStringList &enabledPluginsOld, const QStringList &enabledPluginsNew);
+
+    // Several config writes in a row (pinning edits three lists) must cost one
+    // model refresh, not one each: emit configurationChanged() once per burst.
+    void scheduleConfigurationChanged();
+    QTimer m_changeTimer;
 
     QPointer<KConfigLoader> config;
 
