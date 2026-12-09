@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.windowsmodern.systemtray\n"
 "Report-Msgid-Bugs-To: https://github.com/RaceConditionWinner/Kde-windows-system-tray/issues\n"
-"POT-Creation-Date: 2026-10-31 17:09+0800\n"
-"PO-Revision-Date: 2026-10-31 17:20+0800\n"
+"POT-Creation-Date: 2026-12-09 21:40+0800\n"
+"PO-Revision-Date: 2026-12-09 21:40+0800\n"
 "Last-Translator: KDE Windows Modern System Tray Team\n"
 "Language-Team: Chinese (Simplified) <kde-i18n-doc@kde.org>\n"
 "Language: zh_CN\n"
@@ -1026,3 +1026,153 @@ msgstr "未连接"
 msgctxt "@action:inmenu"
 msgid "Quit %1"
 msgstr "退出 %1"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All plasmoid items that are explicitly enabled in the systray. It's a "
+"comma-separated string list of plasmoid plugin ids."
+msgstr "系统托盘中明确启用的所有 Plasmoid 项目。以逗号分隔的 Plasmoid 插件 ID 字符串列表。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All StatusNotifier items that shouldn't be visible at all. It's a "
+"comma-separated string list of StatusNotifier ids."
+msgstr "完全不应显示的所有 StatusNotifier 项目。以逗号分隔的 StatusNotifier ID 字符串列表。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are hidden, forced always in the popup. It's a "
+"comma-separated string list of unique identifiers that are either plasmoid"
+" plugin ids or StatusNotifier ids."
+msgstr ""
+"被隐藏且始终强制显示在弹出窗口中的所有项目。以逗号分隔的唯一标识符字符串列表，这些标识符可以是 Plasmoid 插件 ID 或 "
+"StatusNotifier ID。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are shown. It's a comma-separated string list of unique "
+"identifiers that are either plasmoid plugin ids or StatusNotifier ids."
+msgstr "显示的所有项目。以逗号分隔的唯一标识符字符串列表，这些标识符可以是 Plasmoid 插件 ID 或 StatusNotifier ID。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, all systray entries will be always in the main area, outside the "
+"popup."
+msgstr "若为 true，所有系统托盘条目将始终位于弹出窗口之外的主区域中。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the Windows-style Win+A activation shortcut has been applied as "
+"the one-time default."
+msgstr "是否已将 Windows 风格的 Win+A 激活快捷键应用为一次性默认值。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the popup animates its size and content when it switches between "
+"the Action Panel and the hidden-icons grid."
+msgstr "弹出窗口在操作面板与隐藏图标网格之间切换时，是否为其大小和内容添加动画。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, tray icons are ordered automatically (by category, then name). If"
+" false (default), they follow itemOrder, which the user sets by dragging "
+"icons."
+msgstr "若为 true，托盘图标将自动排序（先按类别，再按名称）。若为 false（默认），则遵循 itemOrder，由用户通过拖动图标来设置。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"User-defined order of tray icons (item ids), used when autoSort is false. "
+"Icons not listed come last."
+msgstr "用户定义的托盘图标顺序（项目 ID），在 autoSort 为 false 时使用。未列出的图标排在最后。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Dynamic tray items the user moved to the popup while they were active. "
+"They return to the panel the next time their own status changes."
+msgstr "用户在其处于活动状态时移到弹出窗口中的动态托盘项目。它们会在自身状态下次变化时返回面板。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Size in pixels of the icons in the hidden-items popup"
+msgstr "隐藏项目弹出窗口中图标的像素大小"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Maximum number of icons per row in the hidden-items popup"
+msgstr "隐藏项目弹出窗口中每行的最大图标数"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether to reverse the order of icons in the panel"
+msgstr "是否反转面板中图标的顺序"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether to automatically scale System Tray icons to fix the available "
+"thickness of the panel. If false, tray icons will be capped at the "
+"smallMedium size (22px) and become a two-row/column layout when the panel "
+"is thick."
+msgstr ""
+"是否自动缩放系统托盘图标以适配面板的可用厚度。若为 false，托盘图标将限制为 smallMedium "
+"大小（22px），并且当面板较厚时变为双行/列布局。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"spacing between icons, determined by this number multiplied by "
+"Kirigami.Units.smallSpacing"
+msgstr "图标之间的间距，由此数字乘以 Kirigami.Units.smallSpacing 决定"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether the popup should remain open when another window is activated"
+msgstr "当另一个窗口被激活时，弹出窗口是否保持打开"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Scale percentage for the action panel and flyouts"
+msgstr "操作面板和弹出面板的缩放百分比"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Canonical ordering of the Action Panel's Quick Settings tiles, as an "
+"ordered list of stable tile identifiers. Drag-reordering the tiles in the "
+"Action Panel updates this. Unknown/duplicate identifiers are dropped and "
+"any missing known identifiers are appended automatically."
+msgstr ""
+"操作面板快速设置图块的规范顺序，为稳定图块标识符的有序列表。在操作面板中拖动重新排序图块会更新此项。未知/重复的标识符将被丢弃，任何缺失的已知标识符"
+"将自动追加。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering dark mode. Must"
+" be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Dark ships with every Plasma 6 "
+"install."
+msgstr ""
+"进入深色模式时要切换到的 Plasma 配色方案名称。必须是 plasma-apply-colorscheme 可解析的名称（即 "
+"share/color-schemes/<name>.colors 中的文件）。Breeze Dark 随每个 Plasma 6 安装一起提供。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering light mode. "
+"Must be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Light ships with every Plasma 6"
+" install."
+msgstr ""
+"进入浅色模式时要切换到的 Plasma 配色方案名称。必须是 plasma-apply-colorscheme 可解析的名称（即 "
+"share/color-schemes/<name>.colors 中的文件）。Breeze Light 随每个 Plasma 6 安装一起提供。"

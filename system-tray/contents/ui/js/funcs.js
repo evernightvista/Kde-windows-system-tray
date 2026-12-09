@@ -9,24 +9,19 @@ function btStatus(btManager) {
         }
     }
 
-    // Bluetooth icon names (per user spec): the tile draws its icon from
-    // the Blueberry tray icon family — "blueberry-tray-disabled-symbolic"
-    // when powered off / unavailable / blocked, and "blueberry-tray-symbolic"
-    // when powered on (with or without connected devices). The on/off
-    // distinction is what the icon conveys; the number of connected
-    // devices and the friendly device name are surfaced via the `active`
-    // flag, the status message, and the tile's tooltip instead.
+    // Use the standard KDE/Breeze status icons instead of Blueberry-specific
+    // names, which are absent from the default Plasma icon themes.
     if (btManager.bluetoothBlocked) {
-        return { active: false, message: i18n("Disabled"), icon: "blueberry-tray-disabled-symbolic" };
+        return { active: false, message: i18n("Disabled"), icon: "bluetooth-disabled" };
     } else if (!btManager.bluetoothOperational) {
         if (!btManager.adapters.length) {
-            return { active: false, message: i18n("Unavailable"), icon: "blueberry-tray-disabled-symbolic" };
+            return { active: false, message: i18n("Unavailable"), icon: "bluetooth-disabled" };
         }
-        return { active: false, message: i18n("Offline"), icon: "blueberry-tray-disabled-symbolic" };
+        return { active: false, message: i18n("Offline"), icon: "bluetooth-disabled" };
     } else if (connectedDevices.length >= 1) {
-        return { active: true, message: connectedDevices[0].name, icon: "blueberry-tray-symbolic" };
+        return { active: true, message: connectedDevices[0].name, icon: "bluetooth-active" };
     }
-    return { active: true, message: i18n("Not Connected"), icon: "blueberry-tray-symbolic" };
+    return { active: true, message: i18n("Not Connected"), icon: "bluetooth-active" };
 }
 
 function toggleBluetooth(btManager) {

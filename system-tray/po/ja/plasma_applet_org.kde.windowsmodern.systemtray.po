@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.windowsmodern.systemtray\n"
 "Report-Msgid-Bugs-To: https://github.com/RaceConditionWinner/Kde-windows-system-tray/issues\n"
-"POT-Creation-Date: 2026-10-31 17:09+0800\n"
-"PO-Revision-Date: 2026-10-31 17:20+0900\n"
+"POT-Creation-Date: 2026-12-09 21:40+0800\n"
+"PO-Revision-Date: 2026-12-09 21:40+0900\n"
 "Last-Translator: KDE Windows Modern System Tray Team\n"
 "Language-Team: Japanese <kde-i18n-doc@kde.org>\n"
 "Language: ja\n"
@@ -1031,3 +1031,160 @@ msgstr "未接続"
 msgctxt "@action:inmenu"
 msgid "Quit %1"
 msgstr "%1を終了"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All plasmoid items that are explicitly enabled in the systray. It's a "
+"comma-separated string list of plasmoid plugin ids."
+msgstr "システムトレイで明示的に有効にされているすべてのプラズモイド項目。プラズモイドプラグイン ID のカンマ区切り文字列リストです。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All StatusNotifier items that shouldn't be visible at all. It's a "
+"comma-separated string list of StatusNotifier ids."
+msgstr "まったく表示しないすべての StatusNotifier 項目。StatusNotifier ID のカンマ区切り文字列リストです。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are hidden, forced always in the popup. It's a "
+"comma-separated string list of unique identifiers that are either plasmoid"
+" plugin ids or StatusNotifier ids."
+msgstr ""
+"非表示にされ、常にポップアップ内に強制されるすべての項目。プラズモイドプラグイン ID または StatusNotifier ID "
+"のいずれかである一意の識別子のカンマ区切り文字列リストです。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are shown. It's a comma-separated string list of unique "
+"identifiers that are either plasmoid plugin ids or StatusNotifier ids."
+msgstr ""
+"表示されるすべての項目。プラズモイドプラグイン ID または StatusNotifier ID "
+"のいずれかである一意の識別子のカンマ区切り文字列リストです。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, all systray entries will be always in the main area, outside the "
+"popup."
+msgstr "true の場合、すべてのシステムトレイの項目は常にポップアップの外側のメイン領域に表示されます。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the Windows-style Win+A activation shortcut has been applied as "
+"the one-time default."
+msgstr "Windows 風の Win+A 起動ショートカットが初回の既定値として適用されたかどうか。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the popup animates its size and content when it switches between "
+"the Action Panel and the hidden-icons grid."
+msgstr "アクションパネルと非表示アイコンのグリッドを切り替えるときに、ポップアップのサイズと内容をアニメーション表示するかどうか。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, tray icons are ordered automatically (by category, then name). If"
+" false (default), they follow itemOrder, which the user sets by dragging "
+"icons."
+msgstr ""
+"true の場合、トレイアイコンは自動的に並べ替えられます (カテゴリ、次に名前順)。false (既定) "
+"の場合、ユーザーがアイコンをドラッグして設定する itemOrder に従います。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"User-defined order of tray icons (item ids), used when autoSort is false. "
+"Icons not listed come last."
+msgstr "autoSort が false の場合に使用される、ユーザー定義のトレイアイコンの順序 (項目 ID)。一覧にないアイコンは最後に配置されます。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Dynamic tray items the user moved to the popup while they were active. "
+"They return to the panel the next time their own status changes."
+msgstr "ユーザーがアクティブな間にポップアップへ移動した動的なトレイ項目。次に自身の状態が変わったときにパネルへ戻ります。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Size in pixels of the icons in the hidden-items popup"
+msgstr "非表示項目ポップアップ内のアイコンのサイズ (ピクセル単位)"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Maximum number of icons per row in the hidden-items popup"
+msgstr "非表示項目ポップアップ内の 1 行あたりの最大アイコン数"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether to reverse the order of icons in the panel"
+msgstr "パネル内のアイコンの順序を逆にするかどうか"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether to automatically scale System Tray icons to fix the available "
+"thickness of the panel. If false, tray icons will be capped at the "
+"smallMedium size (22px) and become a two-row/column layout when the panel "
+"is thick."
+msgstr ""
+"パネルの利用可能な厚さに合わせてシステムトレイのアイコンを自動的に拡大縮小するかどうか。false の場合、トレイアイコンは smallMedium"
+" サイズ (22px) に制限され、パネルが厚い場合は 2 行/列のレイアウトになります。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"spacing between icons, determined by this number multiplied by "
+"Kirigami.Units.smallSpacing"
+msgstr "アイコン間の間隔。この数値に Kirigami.Units.smallSpacing を掛けた値で決まります"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether the popup should remain open when another window is activated"
+msgstr "別のウィンドウがアクティブになったときにポップアップを開いたままにするかどうか"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Scale percentage for the action panel and flyouts"
+msgstr "アクションパネルとフライアウトの拡大率 (パーセント)"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Canonical ordering of the Action Panel's Quick Settings tiles, as an "
+"ordered list of stable tile identifiers. Drag-reordering the tiles in the "
+"Action Panel updates this. Unknown/duplicate identifiers are dropped and "
+"any missing known identifiers are appended automatically."
+msgstr ""
+"アクションパネルのクイック設定タイルの正規の順序 "
+"(安定したタイル識別子の順序付きリスト)。アクションパネルでタイルをドラッグして並べ替えると更新されます。不明な識別子や重複した識別子は破棄され、不"
+"足している既知の識別子は自動的に末尾に追加されます。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering dark mode. Must"
+" be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Dark ships with every Plasma 6 "
+"install."
+msgstr ""
+"ダークモードに入るときに切り替える Plasma 配色の名前。plasma-apply-colorscheme で解決できる名前 "
+"(share/color-schemes/<name>.colors 内のファイル) である必要があります。Breeze Dark はすべての "
+"Plasma 6 インストールに同梱されています。"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering light mode. "
+"Must be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Light ships with every Plasma 6"
+" install."
+msgstr ""
+"ライトモードに入るときに切り替える Plasma 配色の名前。plasma-apply-colorscheme で解決できる名前 "
+"(share/color-schemes/<name>.colors 内のファイル) である必要があります。Breeze Light はすべての "
+"Plasma 6 インストールに同梱されています。"

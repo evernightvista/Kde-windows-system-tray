@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.windowsmodern.systemtray\n"
 "Report-Msgid-Bugs-To: https://github.com/RaceConditionWinner/Kde-windows-system-tray/issues\n"
-"POT-Creation-Date: 2026-10-31 17:09+0800\n"
-"PO-Revision-Date: 2026-10-31 17:20+0900\n"
+"POT-Creation-Date: 2026-12-09 21:40+0800\n"
+"PO-Revision-Date: 2026-12-09 21:40+0900\n"
 "Last-Translator: KDE Windows Modern System Tray Team\n"
 "Language-Team: Korean <kde-i18n-doc@kde.org>\n"
 "Language: ko\n"
@@ -1030,3 +1030,161 @@ msgstr "연결되지 않음"
 msgctxt "@action:inmenu"
 msgid "Quit %1"
 msgstr "%1 종료"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All plasmoid items that are explicitly enabled in the systray. It's a "
+"comma-separated string list of plasmoid plugin ids."
+msgstr "시스템 트레이에서 명시적으로 활성화된 모든 플라스모이드 항목입니다. 플라스모이드 플러그인 ID의 쉼표로 구분된 문자열 목록입니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All StatusNotifier items that shouldn't be visible at all. It's a "
+"comma-separated string list of StatusNotifier ids."
+msgstr ""
+"전혀 표시되지 않아야 하는 모든 StatusNotifier 항목입니다. StatusNotifier ID의 쉼표로 구분된 문자열 "
+"목록입니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are hidden, forced always in the popup. It's a "
+"comma-separated string list of unique identifiers that are either plasmoid"
+" plugin ids or StatusNotifier ids."
+msgstr ""
+"숨겨져 있고 항상 팝업에 강제로 표시되는 모든 항목입니다. 플라스모이드 플러그인 ID 또는 StatusNotifier ID인 고유 "
+"식별자의 쉼표로 구분된 문자열 목록입니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are shown. It's a comma-separated string list of unique "
+"identifiers that are either plasmoid plugin ids or StatusNotifier ids."
+msgstr ""
+"표시되는 모든 항목입니다. 플라스모이드 플러그인 ID 또는 StatusNotifier ID인 고유 식별자의 쉼표로 구분된 문자열 "
+"목록입니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, all systray entries will be always in the main area, outside the "
+"popup."
+msgstr "true이면 모든 시스템 트레이 항목이 항상 팝업 밖의 기본 영역에 표시됩니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the Windows-style Win+A activation shortcut has been applied as "
+"the one-time default."
+msgstr "Windows 스타일의 Win+A 활성화 단축키가 일회성 기본값으로 적용되었는지 여부입니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the popup animates its size and content when it switches between "
+"the Action Panel and the hidden-icons grid."
+msgstr "작업 패널과 숨겨진 아이콘 그리드 사이를 전환할 때 팝업의 크기와 내용에 애니메이션을 적용할지 여부입니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, tray icons are ordered automatically (by category, then name). If"
+" false (default), they follow itemOrder, which the user sets by dragging "
+"icons."
+msgstr ""
+"true이면 트레이 아이콘이 자동으로 정렬됩니다(범주, 그다음 이름순). false(기본값)이면 사용자가 아이콘을 끌어서 설정하는 "
+"itemOrder를 따릅니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"User-defined order of tray icons (item ids), used when autoSort is false. "
+"Icons not listed come last."
+msgstr "autoSort가 false일 때 사용되는 사용자 정의 트레이 아이콘 순서(항목 ID)입니다. 목록에 없는 아이콘은 맨 뒤에 옵니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Dynamic tray items the user moved to the popup while they were active. "
+"They return to the panel the next time their own status changes."
+msgstr "사용자가 활성 상태일 때 팝업으로 이동한 동적 트레이 항목입니다. 다음에 자체 상태가 변경되면 패널로 돌아갑니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Size in pixels of the icons in the hidden-items popup"
+msgstr "숨겨진 항목 팝업에서 아이콘의 크기(픽셀)"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Maximum number of icons per row in the hidden-items popup"
+msgstr "숨겨진 항목 팝업에서 행당 최대 아이콘 수"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether to reverse the order of icons in the panel"
+msgstr "패널에서 아이콘 순서를 반대로 할지 여부"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether to automatically scale System Tray icons to fix the available "
+"thickness of the panel. If false, tray icons will be capped at the "
+"smallMedium size (22px) and become a two-row/column layout when the panel "
+"is thick."
+msgstr ""
+"패널의 사용 가능한 두께에 맞게 시스템 트레이 아이콘의 크기를 자동으로 조정할지 여부입니다. false이면 트레이 아이콘은 "
+"smallMedium 크기(22px)로 제한되며 패널이 두꺼우면 2행/열 레이아웃이 됩니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"spacing between icons, determined by this number multiplied by "
+"Kirigami.Units.smallSpacing"
+msgstr "아이콘 사이의 간격으로, 이 숫자에 Kirigami.Units.smallSpacing을 곱하여 결정됩니다"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether the popup should remain open when another window is activated"
+msgstr "다른 창이 활성화될 때 팝업을 열린 상태로 유지할지 여부"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Scale percentage for the action panel and flyouts"
+msgstr "작업 패널 및 플라이아웃의 크기 조정 백분율"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Canonical ordering of the Action Panel's Quick Settings tiles, as an "
+"ordered list of stable tile identifiers. Drag-reordering the tiles in the "
+"Action Panel updates this. Unknown/duplicate identifiers are dropped and "
+"any missing known identifiers are appended automatically."
+msgstr ""
+"작업 패널의 빠른 설정 타일의 표준 순서로, 안정적인 타일 식별자의 정렬된 목록입니다. 작업 패널에서 타일을 끌어서 재정렬하면 이 "
+"값이 업데이트됩니다. 알 수 없거나 중복된 식별자는 제거되고 누락된 알려진 식별자는 자동으로 뒤에 추가됩니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering dark mode. Must"
+" be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Dark ships with every Plasma 6 "
+"install."
+msgstr ""
+"어두운 모드로 전환할 때 전환할 Plasma 색 구성표의 이름입니다. plasma-apply-colorscheme에서 확인할 수 있는"
+" 이름(share/color-schemes/<name>.colors 파일)이어야 합니다. Breeze Dark는 모든 Plasma 6"
+" 설치에 포함되어 있습니다."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering light mode. "
+"Must be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Light ships with every Plasma 6"
+" install."
+msgstr ""
+"밝은 모드로 전환할 때 전환할 Plasma 색 구성표의 이름입니다. plasma-apply-colorscheme에서 확인할 수 있는 "
+"이름(share/color-schemes/<name>.colors 파일)이어야 합니다. Breeze Light는 모든 Plasma 6"
+" 설치에 포함되어 있습니다."

@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plasma_applet_org.kde.windowsmodern.systemtray\n"
 "Report-Msgid-Bugs-To: https://github.com/RaceConditionWinner/Kde-windows-system-tray/issues\n"
-"POT-Creation-Date: 2026-10-31 17:09+0800\n"
-"PO-Revision-Date: 2026-10-31 17:20+0200\n"
+"POT-Creation-Date: 2026-12-09 21:40+0800\n"
+"PO-Revision-Date: 2026-12-09 21:40+0200\n"
 "Last-Translator: KDE Windows Modern System Tray Team\n"
 "Language-Team: French <kde-i18n-fr@kde.org>\n"
 "Language: fr\n"
@@ -1039,3 +1039,195 @@ msgstr "Non connecté"
 msgctxt "@action:inmenu"
 msgid "Quit %1"
 msgstr "Quitter %1"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All plasmoid items that are explicitly enabled in the systray. It's a "
+"comma-separated string list of plasmoid plugin ids."
+msgstr ""
+"Tous les éléments de plasmoid explicitement activés dans la barre "
+"système. Il s'agit d'une liste d'identifiants de greffons de plasmoid"
+" séparés par des virgules."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All StatusNotifier items that shouldn't be visible at all. It's a "
+"comma-separated string list of StatusNotifier ids."
+msgstr ""
+"Tous les éléments StatusNotifier qui ne doivent pas être visibles du tout."
+" Il s'agit d'une liste d'identifiants StatusNotifier séparés par des "
+"virgules."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are hidden, forced always in the popup. It's a "
+"comma-separated string list of unique identifiers that are either plasmoid"
+" plugin ids or StatusNotifier ids."
+msgstr ""
+"Tous les éléments qui sont masqués, de force toujours dans le popup. Il "
+"s'agit d'une liste d'identifiants uniques séparés par des virgules, qui "
+"sont soit des identifiants de greffons de plasmoid, soit des identifiants "
+"StatusNotifier."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"All items that are shown. It's a comma-separated string list of unique "
+"identifiers that are either plasmoid plugin ids or StatusNotifier ids."
+msgstr ""
+"Tous les éléments qui sont affichés. Il s'agit d'une liste d'identifiants "
+"uniques séparés par des virgules, qui sont soit des identifiants de "
+"greffons de plasmoid, soit des identifiants StatusNotifier."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, all systray entries will be always in the main area, outside the "
+"popup."
+msgstr ""
+"Si vrai, toutes les entrées de la barre système restent toujours "
+"dans la zone principale, en dehors du popup."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the Windows-style Win+A activation shortcut has been applied as "
+"the one-time default."
+msgstr ""
+"Indique si le raccourci d'activation Win+A de style Windows a été appliqué"
+" comme valeur par défaut unique."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether the popup animates its size and content when it switches between "
+"the Action Panel and the hidden-icons grid."
+msgstr ""
+"Indique si le popup anime sa taille et son contenu lorsqu'il bascule entre"
+" le panneau d'action et la grille des icônes masquées."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"If true, tray icons are ordered automatically (by category, then name). If"
+" false (default), they follow itemOrder, which the user sets by dragging "
+"icons."
+msgstr ""
+"Si vrai, les icônes de la barre système sont triées automatiquement (par "
+"catégorie, puis par nom). Si faux (par défaut), elles suivent itemOrder, "
+"que l'utilisateur définit en faisant glisser les icônes."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"User-defined order of tray icons (item ids), used when autoSort is false. "
+"Icons not listed come last."
+msgstr ""
+"Ordre défini par l'utilisateur des icônes de la barre système "
+"(identifiants d'élément), utilisé lorsque autoSort est faux. Les icônes "
+"non listées viennent en dernier."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Dynamic tray items the user moved to the popup while they were active. "
+"They return to the panel the next time their own status changes."
+msgstr ""
+"Éléments dynamiques de la barre système que l'utilisateur a déplacés vers "
+"le popup pendant qu'ils étaient actifs. Ils reviennent dans le panneau la "
+"prochaine fois que leur propre état change."
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Size in pixels of the icons in the hidden-items popup"
+msgstr "Taille en pixels des icônes dans le popup des éléments masqués"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Maximum number of icons per row in the hidden-items popup"
+msgstr "Nombre maximal d'icônes par ligne dans le popup des éléments masqués"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether to reverse the order of icons in the panel"
+msgstr "Indique s'il faut inverser l'ordre des icônes dans le panneau"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Whether to automatically scale System Tray icons to fix the available "
+"thickness of the panel. If false, tray icons will be capped at the "
+"smallMedium size (22px) and become a two-row/column layout when the panel "
+"is thick."
+msgstr ""
+"Indique s'il faut mettre automatiquement à l'échelle les icônes de la "
+"barre système pour s'adapter à l'épaisseur disponible du panneau. Si faux,"
+" les icônes de la barre système seront limitées à la taille smallMedium "
+"(22px) et passeront à une disposition sur deux lignes/colonnes lorsque le "
+"panneau est épais."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"spacing between icons, determined by this number multiplied by "
+"Kirigami.Units.smallSpacing"
+msgstr ""
+"Espacement entre les icônes, déterminé par ce nombre multiplié par "
+"Kirigami.Units.smallSpacing"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Whether the popup should remain open when another window is activated"
+msgstr ""
+"Indique si le popup doit rester ouvert lorsqu'une autre fenêtre est "
+"activée"
+
+#: contents/config/main.xml
+#, kde-format
+msgid "Scale percentage for the action panel and flyouts"
+msgstr ""
+"Pourcentage de mise à l'échelle du panneau d'action et des fenêtres "
+"volantes"
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Canonical ordering of the Action Panel's Quick Settings tiles, as an "
+"ordered list of stable tile identifiers. Drag-reordering the tiles in the "
+"Action Panel updates this. Unknown/duplicate identifiers are dropped and "
+"any missing known identifiers are appended automatically."
+msgstr ""
+"Ordre canonique des tuiles de réglages rapides du panneau d'action, sous "
+"forme de liste ordonnée d'identifiants de tuiles stables. La "
+"réorganisation des tuiles par glisser-déposer dans le panneau d'action met"
+" ceci à jour. Les identifiants inconnus/doublons sont supprimés et tout "
+"identifiant connu manquant est ajouté automatiquement à la fin."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering dark mode. Must"
+" be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Dark ships with every Plasma 6 "
+"install."
+msgstr ""
+"Nom du jeu de couleurs Plasma vers lequel basculer en mode sombre. Doit "
+"être un nom résolvable par plasma-apply-colorscheme (c'est-à-dire un "
+"fichier dans share/color-schemes/<name>.colors). Breeze Dark est fourni "
+"avec chaque installation de Plasma 6."
+
+#: contents/config/main.xml
+#, kde-format
+msgid ""
+"Name of the Plasma color scheme to switch to when entering light mode. "
+"Must be a name resolvable by plasma-apply-colorscheme (i.e. a file in "
+"share/color-schemes/<name>.colors). Breeze Light ships with every Plasma 6"
+" install."
+msgstr ""
+"Nom du jeu de couleurs Plasma vers lequel basculer en mode clair. Doit "
+"être un nom résolvable par plasma-apply-colorscheme (c'est-à-dire un "
+"fichier dans share/color-schemes/<name>.colors). Breeze Light est fourni "
+"avec chaque installation de Plasma 6."
