@@ -83,6 +83,9 @@ German, Korean, and French.
 # above; do not list locale files manually to avoid duplicate ownership.
 
 %changelog
+* Thu Dec 10 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-7
+- Emergency:Fixed bluetooth icon lost bug
+
 * Wed Dec 09 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-6
 - Fix bluetooth icon BUG
 
