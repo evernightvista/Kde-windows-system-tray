@@ -14,6 +14,8 @@ static const QString EXTRA_ITEMS_KEY = QStringLiteral("extraItems");
 static const QString SHOW_ALL_ITEMS_KEY = QStringLiteral("showAllItems");
 static const QString SHOWN_ITEMS_KEY = QStringLiteral("shownItems");
 static const QString HIDDEN_ITEMS_KEY = QStringLiteral("hiddenItems");
+static const QString AUTO_ITEMS_KEY = QStringLiteral("autoItems");
+static const QString DEFAULT_POPUP_ONLY_KEY = QStringLiteral("defaultPopupOnly");
 static const QString DISABLED_SNIS_KEY = QStringLiteral("disabledStatusNotifiers");
 static const QString AUTO_SORT_KEY = QStringLiteral("autoSort");
 static const QString ITEM_ORDER_KEY = QStringLiteral("itemOrder");
@@ -101,6 +103,16 @@ const QStringList SystemTraySettings::hiddenItems() const
     return config->property(HIDDEN_ITEMS_KEY).toStringList();
 }
 
+bool SystemTraySettings::isDefaultPopupOnly() const
+{
+    return config->property(DEFAULT_POPUP_ONLY_KEY).toBool();
+}
+
+const QStringList SystemTraySettings::autoItems() const
+{
+    return config->property(AUTO_ITEMS_KEY).toStringList();
+}
+
 bool SystemTraySettings::isAutoSort() const
 {
     return config->property(AUTO_SORT_KEY).toBool();
@@ -170,6 +182,10 @@ void SystemTraySettings::cleanupPlugin(const QString &pluginId)
     QStringList hidden = hiddenItems();
     hidden.removeAll(pluginId);
     writeConfigValue(HIDDEN_ITEMS_KEY, hidden);
+
+    QStringList autoList = autoItems();
+    autoList.removeAll(pluginId);
+    writeConfigValue(AUTO_ITEMS_KEY, autoList);
 
     setItemDismissed(pluginId, false);
 }

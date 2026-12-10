@@ -9,19 +9,19 @@ function btStatus(btManager) {
         }
     }
 
-    // Use the standard KDE/Breeze status icons instead of Blueberry-specific
-    // names, which are absent from the default Plasma icon themes.
+    // Match KDE Windows Modern: these symbolic names are provided by the
+    // Plasma/Breeze icon theme, unlike the bluetooth-active/disabled aliases.
     if (btManager.bluetoothBlocked) {
-        return { active: false, message: i18n("Disabled"), icon: "bluetooth-disabled" };
+        return { active: false, message: i18n("Disabled"), icon: "network-bluetooth-inactive-symbolic" };
     } else if (!btManager.bluetoothOperational) {
         if (!btManager.adapters.length) {
-            return { active: false, message: i18n("Unavailable"), icon: "bluetooth-disabled" };
+            return { active: false, message: i18n("Unavailable"), icon: "network-bluetooth-inactive-symbolic" };
         }
-        return { active: false, message: i18n("Offline"), icon: "bluetooth-disabled" };
+        return { active: false, message: i18n("Offline"), icon: "network-bluetooth-inactive-symbolic" };
     } else if (connectedDevices.length >= 1) {
-        return { active: true, message: connectedDevices[0].name, icon: "bluetooth-active" };
+        return { active: true, message: connectedDevices[0].name, icon: "network-bluetooth-activated-symbolic" };
     }
-    return { active: true, message: i18n("Not Connected"), icon: "bluetooth-active" };
+    return { active: true, message: i18n("Not Connected"), icon: "network-bluetooth-symbolic" };
 }
 
 function toggleBluetooth(btManager) {

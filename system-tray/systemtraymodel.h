@@ -29,7 +29,7 @@ private Q_SLOTS: void onConfigurationChanged();
 protected: Plasma::Types::ItemStatus calculateEffectiveStatus(bool canRender, Plasma::Types::ItemStatus status, QString itemId) const;
     // Subclasses report an item's own (native) status here whenever it may have changed.
     void nativeStatusChanged(const QString &itemId, Plasma::Types::ItemStatus status);
-private: QPointer<SystemTraySettings> m_settings; bool m_showAllItems; QStringList m_shownItems; QStringList m_hiddenItems; QStringList m_dismissedItems; ItemStatusTracker m_statusTracker;
+private: QPointer<SystemTraySettings> m_settings; bool m_showAllItems; bool m_defaultPopupOnly = false; QStringList m_shownItems; QStringList m_hiddenItems; QStringList m_autoItems; QStringList m_dismissedItems; ItemStatusTracker m_statusTracker;
 };
 
 class PlasmoidModel : public BaseModel {

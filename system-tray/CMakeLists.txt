@@ -326,6 +326,12 @@ ecm_target_qml_sources(org.kde.windowsmodern.systemtray
 )
 
 ecm_target_qml_sources(org.kde.windowsmodern.systemtray
+    PATH icons
+    SOURCES
+        "${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/icons/bluetooth-symbolic.svg"
+)
+
+ecm_target_qml_sources(org.kde.windowsmodern.systemtray
     PATH components
     SOURCES
         "${CMAKE_CURRENT_SOURCE_DIR}/contents/ui/components/NetworkPage.qml"

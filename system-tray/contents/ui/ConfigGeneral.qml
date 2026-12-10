@@ -50,8 +50,10 @@ KCMUtils.ScrollViewKCM {
     property int cfg_iconSize
     property int cfg_popupColumns
     property bool cfg_showAllItems
+    property bool cfg_defaultPopupOnly: true
     property list<string> cfg_shownItems: []
     property list<string> cfg_hiddenItems: []
+    property list<string> cfg_autoItems: []
     property list<string> cfg_extraItems: []
     property list<string> cfg_disabledStatusNotifiers: []
 
@@ -91,6 +93,7 @@ KCMUtils.ScrollViewKCM {
         changedVisibility.clear();
         cfg_shownItemsChanged();
         cfg_hiddenItemsChanged();
+        cfg_autoItemsChanged();
         cfg_extraItemsChanged();
         cfg_disabledStatusNotifiersChanged();
         changedShortcutsChanged();
@@ -100,6 +103,7 @@ KCMUtils.ScrollViewKCM {
     function updateVisibility(itemId: string, visibility: string): void {
         const shownIndex = cfg_shownItems.indexOf(itemId);
         const hiddenIndex = cfg_hiddenItems.indexOf(itemId);
+        const autoIndex = cfg_autoItems.indexOf(itemId);
         const extraIndex = cfg_extraItems.indexOf(itemId);
         const disabledSniIndex = cfg_disabledStatusNotifiers.indexOf(itemId);
 
@@ -108,6 +112,9 @@ KCMUtils.ScrollViewKCM {
         }
         if (hiddenIndex > -1) {
             cfg_hiddenItems.splice(hiddenIndex, 1);
+        }
+        if (autoIndex > -1) {
+            cfg_autoItems.splice(autoIndex, 1);
         }
         if (extraIndex > -1) {
             cfg_extraItems.splice(extraIndex, 1);
@@ -120,6 +127,7 @@ KCMUtils.ScrollViewKCM {
         case "auto":
         case "auto-sni":
             cfg_extraItems.push(itemId);
+            cfg_autoItems.push(itemId);
             break;
         case "shown":
             cfg_extraItems.push(itemId);
@@ -508,8 +516,14 @@ KCMUtils.ScrollViewKCM {
                             return "hidden";
                         } else if ((listItem.isPlasmoid && iconsPage.cfg_extraItems.indexOf(listItem.itemId) === -1) || (!listItem.isPlasmoid && iconsPage.cfg_disabledStatusNotifiers.indexOf(listItem.itemId) > -1)) {
                             return "disabled";
-                        } else {
+                        } else if (iconsPage.cfg_autoItems.indexOf(listItem.itemId) !== -1) {
                             return "auto";
+                        } else {
+                            // Default for anything not explicitly configured:
+                            // show only in the popup, like the Windows 11
+                            // overflow area, unless the popup-only default has
+                            // been turned off.
+                            return iconsPage.cfg_defaultPopupOnly ? "hidden" : "auto";
                         }
                     }
 

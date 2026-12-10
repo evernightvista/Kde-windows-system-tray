@@ -47,8 +47,10 @@ const QStringList &systemClusterPluginIds()
 BaseModel::BaseModel(QPointer<SystemTraySettings> settings, QObject *parent)
     : QAbstractListModel(parent), m_settings(settings),
       m_showAllItems(m_settings ? m_settings->isShowAllItems() : true),
+      m_defaultPopupOnly(m_settings ? m_settings->isDefaultPopupOnly() : false),
       m_shownItems(m_settings ? m_settings->shownItems() : decltype(m_shownItems){}),
       m_hiddenItems(m_settings ? m_settings->hiddenItems() : decltype(m_hiddenItems){}),
+      m_autoItems(m_settings ? m_settings->autoItems() : decltype(m_autoItems){}),
       m_dismissedItems(m_settings ? m_settings->dismissedItems() : decltype(m_dismissedItems){})
 {
     if (m_settings) connect(m_settings, &SystemTraySettings::configurationChanged, this, &BaseModel::onConfigurationChanged);
@@ -69,8 +71,10 @@ QHash<int, QByteArray> BaseModel::roleNames() const {
 
 void BaseModel::onConfigurationChanged() {
     m_showAllItems = m_settings->isShowAllItems();
+    m_defaultPopupOnly = m_settings->isDefaultPopupOnly();
     m_shownItems = m_settings->shownItems();
     m_hiddenItems = m_settings->hiddenItems();
+    m_autoItems = m_settings->autoItems();
     m_dismissedItems = m_settings->dismissedItems();
     if (rowCount() == 0) return;
     Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, 0), {static_cast<int>(BaseModel::BaseRole::EffectiveStatus)});
@@ -91,7 +95,12 @@ Plasma::Types::ItemStatus BaseModel::calculateEffectiveStatus(bool canRender, Pl
     }
 
     bool forcedShown = m_showAllItems || m_shownItems.contains(itemId);
-    bool forcedHidden = m_hiddenItems.contains(itemId);
+    // "Show when relevant" entries opt out of the popup-only default and
+    // follow their own status like before.
+    bool forcedAuto = m_autoItems.contains(itemId);
+    // By default everything lives in the popup (Windows 11 overflow style);
+    // only explicitly shown or "show when relevant" items may enter the panel.
+    bool forcedHidden = m_hiddenItems.contains(itemId) || (m_defaultPopupOnly && !forcedShown && !forcedAuto);
     // Dynamic items the user moved to the popup while active: they stay there
     // until their own status next changes (see nativeStatusChanged).
     bool dismissed = !forcedShown && m_dismissedItems.contains(itemId);

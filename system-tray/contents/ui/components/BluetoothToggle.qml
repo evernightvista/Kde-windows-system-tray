@@ -11,7 +11,10 @@ Lib.SplitTile {
     property QtObject btManager: BluezQt.Manager
 
     label: i18n("Bluetooth")
-    iconSource: Funcs.btStatus(btManager).icon
+    // Bundle the glyph in the plugin instead of resolving a theme icon name:
+    // network-bluetooth-*-symbolic is not present in every Plasma icon theme.
+    // The tile's active state already supplies the on/off visual feedback.
+    iconSource: Qt.resolvedUrl("../icons/bluetooth-symbolic.svg")
     active: Funcs.btStatus(btManager).active
 
     onClicked: Funcs.toggleBluetooth(btManager)

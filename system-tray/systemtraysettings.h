@@ -35,6 +35,11 @@ public:
     const QStringList shownItems() const;
     const QStringList hiddenItems() const;
 
+    // When true (the default), items are only in the popup unless explicitly
+    // pinned or marked "Show when relevant" (autoItems).
+    bool isDefaultPopupOnly() const;
+    const QStringList autoItems() const;
+
     // User-defined icon order. When isAutoSort() is false the tray follows
     // itemOrder() (ids not listed go after the listed ones, in automatic order).
     bool isAutoSort() const;
