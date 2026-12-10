@@ -5,7 +5,7 @@
 
 Name:           kde-windows-system-tray
 Version:        45.0.0
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Windows 11–style System Tray plasmoid for KDE Plasma 6
 
 License:        LGPL-2.0-or-later
@@ -83,6 +83,9 @@ German, Korean, and French.
 # above; do not list locale files manually to avoid duplicate ownership.
 
 %changelog
+* Thu Dec 10 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-8
+- Emergency:Fix something default settings
+
 * Thu Dec 10 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-7
 - Emergency:Fixed bluetooth icon lost bug
 

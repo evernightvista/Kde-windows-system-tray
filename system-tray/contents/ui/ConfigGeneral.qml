@@ -50,7 +50,7 @@ KCMUtils.ScrollViewKCM {
     property int cfg_iconSize
     property int cfg_popupColumns
     property bool cfg_showAllItems
-    property bool cfg_defaultPopupOnly: true
+    property bool cfg_defaultPopupOnly: false
     property list<string> cfg_shownItems: []
     property list<string> cfg_hiddenItems: []
     property list<string> cfg_autoItems: []

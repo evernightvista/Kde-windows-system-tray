@@ -8,7 +8,14 @@
   <group name="General">
     <entry name="extraItems" type="StringList">
       <label>All plasmoid items that are explicitly enabled in the systray. It's a comma-separated string list of plasmoid plugin ids.</label>
-      <default></default>
+      <!-- The plasmoids below are enabled out of the box so they can render in
+           the tray. They are paired with matching entries in autoItems so they
+           appear as "Show when relevant" instead of being swallowed by the
+           defaultPopupOnly overflow. PlasmoidRegistry also auto-enables every
+           EnabledByDefault tray applet at runtime, so this list only needs to
+           carry the "show when relevant" set (and dwellclicker, whose
+           EnabledByDefault flag is not shipped by the main Plasma repos). -->
+      <default>org.kde.plasma.keyboardindicator,org.kde.plasma.cameraindicator,org.kde.plasma.dwellclicker,org.kde.plasma.notifications,org.kde.plasma.mediacontroller</default>
     </entry>
     <entry name="disabledStatusNotifiers" type="StringList">
       <label>All StatusNotifier items that shouldn't be visible at all. It's a comma-separated string list of StatusNotifier ids.</label>
@@ -16,14 +23,13 @@
     </entry>
     <entry name="hiddenItems" type="StringList">
       <label>All items that are hidden, forced always in the popup. It's a comma-separated string list of unique identifiers that are either plasmoid plugin ids or StatusNotifier ids.</label>
-      <!-- Clipboard, Brightness and Disks & Devices are hidden by default:
-           Windows 11 keeps these out of the tray proper and surfaces them
-           only in the popup. They stay enabled (see extraItems) so their
-           compact icons still render in the "Show hidden icons" popup, they
-           are simply forced to PassiveStatus so the panel's active grid skips
-           them. Users can still re-show them via the "Show only in popup"
-           combo box in the System Tray settings. -->
-      <default>org.kde.plasma.clipboard,org.kde.plasma.brightness,org.kde.plasma.devicenotifier</default>
+      <!-- Clipboard, Brightness, Disks & Devices and Bluetooth are hidden by
+           default: they stay enabled (see extraItems) so their compact icons
+           still render in the "Show hidden icons" popup, they are simply forced
+           to PassiveStatus so the panel's active grid skips them. Users can
+           still re-show them via the visibility combo box in the System Tray
+           settings. -->
+      <default>org.kde.plasma.clipboard,org.kde.plasma.brightness,org.kde.plasma.devicenotifier,org.kde.plasma.bluetooth</default>
     </entry>
     <entry name="shownItems" type="StringList">
       <label>All items that are shown. It's a comma-separated string list of unique identifiers that are either plasmoid plugin ids or StatusNotifier ids.</label>
@@ -31,11 +37,19 @@
     </entry>
     <entry name="autoItems" type="StringList">
       <label>Items that explicitly follow their own status ("Show when relevant"), overriding defaultPopupOnly. It's a comma-separated string list of unique identifiers that are either plasmoid plugin ids or StatusNotifier ids.</label>
-      <default></default>
+      <!-- Sensible "Show when relevant" defaults: Lock Keys Status, Camera
+           Indicator, Mouse Click (dwellclicker), the Fcitx input method SNI,
+           Notifications and Media Player follow their own status and surface in
+           the panel only when they have something to report. With defaultPopupOnly
+           off (the default, matching upstream KDE), any other enabled-but-unconfigured
+           item also defaults to "Show when relevant"; these entries additionally pin
+           those six to auto even if the user turns defaultPopupOnly back on. Keep this
+           list in sync with the extraItems default so the plasmoid members are enabled. -->
+      <default>org.kde.plasma.keyboardindicator,org.kde.plasma.cameraindicator,org.kde.plasma.dwellclicker,Fcitx,org.kde.plasma.notifications,org.kde.plasma.mediacontroller</default>
     </entry>
     <entry name="defaultPopupOnly" type="bool">
-      <label>If true, items are shown only in the popup by default unless they are explicitly set to "Always show" or "Show when relevant". This matches the Windows 11 overflow behaviour.</label>
-      <default>true</default>
+      <label>If true, items are shown only in the popup by default unless they are explicitly set to "Always show" or "Show when relevant". When false (the default), enabled-but-unconfigured items follow their own status ("Show when relevant"), like upstream KDE. Turn this on for the Windows 11 overflow behaviour.</label>
+      <default>false</default>
     </entry>
     <entry name="showAllItems" type="bool">
         <label>If true, all systray entries will be always in the main area, outside the popup.</label>
