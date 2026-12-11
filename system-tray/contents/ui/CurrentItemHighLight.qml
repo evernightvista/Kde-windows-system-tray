@@ -125,7 +125,14 @@ KSvg.FrameSvgItem {
                 changeHighlightedItem(parent.clusterContainer, /*forceEdgeHighlight*/false);
             } else if (systemTrayState.activeApplet && systemTrayState.activeApplet.parent && systemTrayState.activeApplet.parent.inVisibleLayout) {
                 changeHighlightedItem(systemTrayState.activeApplet.parent.container, /*forceEdgeHighlight*/false);
-            } else { // 'Show hidden items' popup
+            } else if (systemTrayState.hiddenItemsShowing && parent.expanderArrow) {
+                // 'Show hidden items' popup: highlight ONLY the expander
+                // arrow the user clicked, sized like a single active applet
+                // (forceEdgeHighlight=false). The old fallback highlighted
+                // `parent` (the whole tray), which lit up every SNI icon and
+                // the system cluster along with the arrow.
+                changeHighlightedItem(parent.expanderArrow, /*forceEdgeHighlight*/false);
+            } else { // applet flyout opened from the hidden-icons grid
                 changeHighlightedItem(parent, /*forceEdgeHighlight*/true);
             }
         } else {

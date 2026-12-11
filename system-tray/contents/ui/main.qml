@@ -56,6 +56,11 @@ ContainmentItem {
     // highlighted), not every SNI icon in the tray.
     readonly property alias clusterContainer: systemClusterContainer
 
+    // Likewise exposed for CurrentItemHighLight: while the hidden-icons
+    // popup is open, only the expander arrow gets the active highlight —
+    // not the whole tray (which lit up every icon along with the arrow).
+    readonly property alias expanderArrow: expander
+
     // Windows opens Quick Settings with Win+A, so ship the same default for
     // this widget's activation shortcut instead of leaving users with an empty
     // "custom shortcut". `shortcutDefaultApplied` makes this a one-time default:
@@ -870,7 +875,18 @@ ContainmentItem {
         PlasmaCore.AppletPopup {
             id: dialog
             objectName: "popupWindow"
-            visualParent: root
+            // Anchor the popup to the control that opened it instead of the
+            // whole tray. AppletPopup centres the dialog on its visualParent,
+            // so with root (the WHOLE tray) as the anchor every view drifted
+            // sideways as the tray grew wider with more icons. Hidden-icons
+            // grid -> the expander arrow; Action Panel and the cluster detail
+            // flyouts reached from it (Network/Volume/Battery) -> the system
+            // cluster, so quick settings stay put regardless of the icon
+            // count, matching Windows 11. Ordinary applet flyouts keep the
+            // upstream behaviour, centred on the tray.
+            visualParent: systemTrayState.hiddenItemsRequested ? expander
+                : (systemTrayState.actionPanelShowing || systemTrayState.isSystemClusterApplet(systemTrayState.activeApplet))
+                    ? systemClusterContainer : root
             popupDirection: switch (Plasmoid.location) {
                 case PlasmaCore.Types.TopEdge:
                     return Qt.BottomEdge
